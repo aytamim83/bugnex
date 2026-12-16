@@ -1,13 +1,16 @@
-const CACHE_NAME = "bugnex-shell-v10";
+const CACHE_NAME = "bugnex-shell-v12";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icon.svg",
   "./css/style.css",
+  "./css/welcome.css",
   "./js/database.js",
   "./js/debugger.js",
   "./js/challenges.js",
+  "./js/firebase-config.js",
+  "./js/welcome.js",
   "./js/auth.js",
   "./js/progression.js",
   "./js/bug-reports.js",
