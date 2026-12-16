@@ -117,3 +117,6 @@ body.gate-open { overflow: hidden; }
   .gate *, .gate *::before, .gate *::after { animation: none !important; transition: none !important; }
   .gate .rise { opacity: 1; }
 }
+
+/* Keep the site's custom cursor visible above the login gate (gate is z-index 1000) */
+.bugnex-custom-cursor { z-index: 1100 !important; }
