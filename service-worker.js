@@ -1,4 +1,4 @@
-const CACHE_NAME = "bugnex-shell-v13";
+const CACHE_NAME = "bugnex-shell-v15";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,11 +6,13 @@ const APP_SHELL = [
   "./icon.svg",
   "./css/style.css",
   "./css/welcome.css",
+  "./css/ask-ai.css",
   "./js/database.js",
   "./js/debugger.js",
   "./js/challenges.js",
   "./js/firebase-config.js",
   "./js/welcome.js",
+  "./js/ask-ai.js",
   "./js/auth.js",
   "./js/progression.js",
   "./js/bug-reports.js",
@@ -60,13 +62,13 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  event.respondWith(caches.match(request).then(function (cached) {
-    return cached || fetch(request).then(function (response) {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
-      }
-      return response;
-    });
+  event.respondWith(fetch(request).then(function (response) {
+    if (response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
+    }
+    return response;
+  }).catch(function () {
+    return caches.match(request);
   }));
 });
